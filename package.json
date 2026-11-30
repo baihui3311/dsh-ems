@@ -1,0 +1,54 @@
+{
+  "name": "dsh-plugin-m10-device-personal",
+  "version": "0.1.12",
+  "private": false,
+  "engines": {
+    "node": ">=22.13.0",
+    "dsh": ">=0.2.0-rc.2"
+  },
+  "description": "MES 设备管理（工厂版）：设备台账、点检、保养、维修与停机/允产/迁移/盘点/报废闭环；node:sqlite 本地库、零外部依赖、断网可用、局域网多端。",
+  "keywords": [
+    "dsh-ems",
+    "dsh-plugin",
+    "deepseek-harness",
+    "device-management",
+    "equipment-management",
+    "mes",
+    "manufacturing-execution"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/baihui3311/dsh-ems.git"
+  },
+  "homepage": "https://github.com/baihui3311/dsh-ems#readme",
+  "type": "module",
+  "exports": {
+    ".": "./server/index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-sidebar"
+      ]
+    }
+  },
+  "files": [
+    "client.js",
+    "server/",
+    "locale/",
+    "scripts/",
+    "cordis.patch.yml",
+    "icon.svg",
+    "README.md"
+  ],
+  "dependencies": {}
+}

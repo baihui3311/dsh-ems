@@ -1,0 +1,9 @@
+# Bundle patch for dsh-plugin-m10-device-personal（个人版设备插件）
+- insert:
+    - id: m10-device-personal
+      name: 'dsh-plugin-m10-device-personal'
+      config:
+        routePrefix: '/m10-device-personal'
+        moduleKey: 'device'
+        # dataDir: 'D:/M10DevicePersonalData'
+        # sampleDevices: true

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="M10 device monitor">
+  <defs>
+    <linearGradient id="dev-screen" x1="8" y1="10" x2="56" y2="38" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#8FB9FF"/>
+      <stop offset="1" stop-color="#3E7BF0"/>
+    </linearGradient>
+    <linearGradient id="dev-stand" x1="20" y1="40" x2="44" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2F63D6"/>
+      <stop offset="1" stop-color="#122C68"/>
+    </linearGradient>
+  </defs>
+  <!-- 显示器外框 + 屏幕 -->
+  <rect x="6" y="9" width="52" height="34" rx="4" fill="url(#dev-screen)"/>
+  <rect x="10.5" y="13.5" width="43" height="25" rx="2.5" fill="#0C1F4A"/>
+  <!-- 屏内内容行 -->
+  <g stroke="#DCE8FF" stroke-linecap="round">
+    <path d="M16 20h17" stroke-width="3.2"/>
+    <path d="M16 26.5h10" stroke-width="3.2" stroke-opacity=".75"/>
+    <path d="M16 32h14" stroke-width="3.2" stroke-opacity=".5"/>
+  </g>
+  <!-- 状态指示灯 -->
+  <circle cx="48" cy="39.5" r="1.6" fill="#E8F1FF"/>
+  <!-- 立柱与底座 -->
+  <path d="M29 43h6v6h-6Z" fill="url(#dev-stand)"/>
+  <rect x="18" y="49" width="28" height="6" rx="3" fill="url(#dev-stand)"/>
+  <!-- 高光 -->
+  <path d="M10 12.5h44" stroke="#E8F1FF" stroke-width="2" stroke-linecap="round" stroke-opacity=".55"/>
+</svg>
