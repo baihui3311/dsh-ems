@@ -1,4 +1,4 @@
-# MES 设备管理（DeepSeek Harness 插件）
+# AI设备管理（DeepSeek Harness 插件）
 
 [![Version](https://img.shields.io/badge/version-v0.1.12-blue)](https://github.com/baihui3311/dsh-ems/tree/v0.1.12)
 [![Node.js](https://img.shields.io/badge/node-%3E%3D22.13-339933)](https://nodejs.org/)
@@ -103,7 +103,7 @@ https://github.com/baihui3311/dsh-ems.git#v0.1.12
 
 2. 宿主对 git 地址不做包内容预检，整仓交给 pnpm，读的是**仓库根的 `package.json`**——本仓采用「根即插件包」布局正是为此。
 3. 装完宿主会自行校验 `dsh.bundle`、加载 `cordis.patch.yml`、把包名写进当前 profile 的 `bundles` 并启用。
-4. 重启实例后侧栏出现「MES 设备管理」。
+4. 重启实例后侧栏出现「AI设备管理」。
 
 ### 方式 B：插件页填本地路径
 
