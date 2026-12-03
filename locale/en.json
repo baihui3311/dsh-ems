@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "DSH EMS - Equipment Management",
-    "description": "Adds an EMS (Equipment Management System) entry to the sidebar: equipment registry, inspection, maintenance, repair, downtime/release/transfer/stocktake/scrap and bills, on a local node:sqlite layer with zero external/gateway dependencies; routes served under /m10-device-personal/api/*."
+    "title": "AI Device Management (Personal)",
+    "description": "Adds an AI Device Management (Personal) entry to the sidebar: equipment registry, inspection, maintenance, repair, downtime/release/transfer/stocktake/scrap and bills, on a local node:sqlite layer with zero external/gateway dependencies; routes served under /m10-device-personal/api/*."
   }
 }

@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "MES 设备管理（EMS）",
-    "description": "在左侧栏添加 EMS（设备管理系统）入口（工厂版）：设备台账、点检、保养、维修与停机/允产/迁移/盘点/报废闭环、报表，本地离线 node:sqlite 数据层，零外部依赖、零网关；服务端路由挂载于 /m10-device-personal/api/*。"
+    "title": "AI设备管理（个人版）",
+    "description": "在左侧栏添加 AI 设备管理入口（个人版）：设备台账、点检、保养、维修与停机/允产/迁移/盘点/报废闭环、报表，本地离线 node:sqlite 数据层，零外部依赖、零网关；服务端路由挂载于 /m10-device-personal/api/*。"
   }
 }

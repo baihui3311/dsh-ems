@@ -162,9 +162,105 @@ function normalizeFormArray(list, numericKeys) {
   return out
 }
 
+// 本机登录账户名（对齐模具/检具个人版）：离线/账号服务缺失时 /user、/pages 与新单据 FCreater 的回落来源。
+const LOCAL_USER = (() => {
+  try {
+    const u = os.userInfo().username
+    return u ? u.charAt(0).toUpperCase() + u.slice(1) : '本机用户'
+  } catch {
+    return '本机用户'
+  }
+})()
+
+// 操作员名解析（Harness 登录账号优先，对齐模具/检具个人版 makeOperator）：
+// 显示规则与宿主账号菜单一致，name 为空时取 contact；watch(..., true) 即时感知身份变化；
+// 服务缺失/未登录/离线/异常时回落本机用户。deepseekAccount 非本包静态 inject，必须用 ctx.inject 动态获取。
+function makeOperator(ctx) {
+  let opName = '', inflight = null, forced = null, inflightForce = false, inflightEpoch = 0, lastTry = 0, acct = null, watching = false, epoch = 0
+  const lifetime = new AbortController()
+  const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
+  const identityOf = (profile) => {
+    if (!profile || profile.status !== 'ready' || !profile.value) return ''
+    return [profile.value.name, profile.value.contact]
+      .map((value) => String(value == null ? '' : value).trim())
+      .find(Boolean) || ''
+  }
+  async function startRefresh(force) {
+    if (!acct || typeof acct.getProfile !== 'function') return
+    const now = Date.now()
+    if (!force && now - lastTry < 15000) return
+    lastTry = now
+    const requestEpoch = epoch
+    const request = (async () => {
+      try {
+        const profile = await acct.getProfile({ version: String(PKG.version || '0.0.0'), locale: 'zh-CN', timezoneOffsetSeconds: -new Date().getTimezoneOffset() * 60 })
+        if (requestEpoch !== epoch) return
+        if (profile === null) opName = ''
+        else if (profile && profile.status === 'ready') opName = identityOf(profile)
+      } catch { /* 离线/未登录：保留最近一次成功值，等待 watch 或下次刷新 */ }
+    })()
+    inflight = request
+    inflightForce = force
+    inflightEpoch = requestEpoch
+    try { await request } finally { if (inflight === request) { inflight = null; inflightForce = false } }
+  }
+  function refresh(force) {
+    if (!inflight) return startRefresh(force)
+    if (!force || (inflightForce && inflightEpoch === epoch)) return inflight
+    if (forced) return forced
+    forced = inflight.then(() => startRefresh(true)).finally(() => { forced = null })
+    return forced
+  }
+  function watchIdentity() {
+    if (watching || !acct || typeof acct.watch !== 'function') return
+    watching = true
+    void (async () => {
+      try {
+        for await (const update of acct.watch(lifetime.signal, true)) {
+          if (lifetime.signal.aborted) break
+          epoch += 1
+          if (!update || !update.state || update.state.status !== 'credential-stored') {
+            opName = ''
+            continue
+          }
+          if (update.type === 'credentials-changed') opName = ''
+          await refresh(true)
+        }
+      } catch { /* 服务关闭/连接中断：保留节流与有界等待兜底 */ }
+    })()
+  }
+  try {
+    if (ctx && typeof ctx.inject === 'function') {
+      ctx.inject(['deepseekAccount'], (scope) => {
+        acct = scope.deepseekAccount
+        void refresh(true)
+        watchIdentity()
+      })
+    }
+  } catch { /* mock/无该服务：使用回落值 */ }
+  if (ctx && typeof ctx.effect === 'function') ctx.effect(() => () => lifetime.abort())
+  return {
+    current() { return opName || LOCAL_USER },
+    async ensure(timeoutMs = 2000, force = false) {
+      const deadline = Date.now() + Math.max(0, Number(timeoutMs) || 0)
+      await Promise.race([refresh(force), sleep(Math.max(1, deadline - Date.now()))])
+      if (opName) return opName
+      while (Date.now() < deadline) {
+        await sleep(100)
+        await Promise.race([refresh(false), sleep(Math.max(1, deadline - Date.now()))])
+        if (opName) return opName
+      }
+      return opName || LOCAL_USER
+    },
+  }
+}
+
 export function createRoutes(adapter, prefix = '/m10-device-personal/api', userCtl = null) {
   const routes = {}
-  const curUser = () => (userCtl && typeof userCtl.current === 'function' ? userCtl.current() : '本地用户')
+  const curUser = () => (userCtl && typeof userCtl.current === 'function' ? userCtl.current() : LOCAL_USER)
+  const ensureUser = async (timeoutMs = 2000, force = false) => (
+    userCtl && typeof userCtl.ensure === 'function' ? userCtl.ensure(timeoutMs, force) : curUser()
+  )
 
   routes[`${prefix}/version`] = async (_req, res) => json(res, 200, {
     ok: true,
@@ -176,12 +272,15 @@ export function createRoutes(adapter, prefix = '/m10-device-personal/api', userC
     hostTz: (() => { try { return String(Intl.DateTimeFormat().resolvedOptions().timeZone || '') } catch { return '' } })(),
   })
   routes[`${prefix}/update-check`] = async (_req, res) => json(res, 200, { ok: true, hasUpdate: false, current: PKG.version, latest: PKG.version })
-  routes[`${prefix}/user`] = async (_req, res) => json(res, 200, { ok: true, user: { name: curUser() }, mode: 'personal' })
+  routes[`${prefix}/user`] = async (req, res) => {
+    const force = typeof req.url === 'string' && /[?&]refresh=1(?:&|$)/.test(req.url)
+    return json(res, 200, { ok: true, user: { name: await ensureUser(2000, force) }, mode: 'personal' })
+  }
   routes[`${prefix}/pages`] = async (_req, res) => json(res, 200, {
     ok: true,
     edition: 'personal',
     moduleKey: 'device',
-    user: { name: curUser() },
+    user: { name: await ensureUser(2000) },
     org: adapter.orgPayload(),
     groups: PAGE_GROUPS,
   })
@@ -552,7 +651,8 @@ export function apply(ctx, config = {}) {
   const prefix = `${String(config.routePrefix || '/m10-device-personal').replace(/\/$/, '')}/api`
   const adapter = new PersonalDeviceAdapter({ dataDir: config.dataDir, seed: { dicts: true, sampleDevices: Boolean(config.sampleDevices) } })
   registerPersonalTools(ctx, adapter)
-  const routes = createRoutes(adapter, prefix)
+  const userCtl = makeOperator(ctx)
+  const routes = createRoutes(adapter, prefix, userCtl)
   const reg = (c) => {
     if (!c || !c.webServer || typeof c.webServer.register !== 'function') return
     for (const [path, handler] of Object.entries(routes)) {
