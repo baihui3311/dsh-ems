@@ -1,6 +1,6 @@
 # AI设备管理（DeepSeek Harness 插件）
 
-[![Version](https://img.shields.io/badge/version-v0.1.12-blue)](https://github.com/baihui3311/dsh-ems/tree/v0.1.12)
+[![Version](https://img.shields.io/badge/version-v0.1.15-blue)](https://github.com/baihui3311/dsh-ems/tree/v0.1.15)
 [![Node.js](https://img.shields.io/badge/node-%3E%3D22.13-339933)](https://nodejs.org/)
 
 > 面向工厂 MES 现场的设备全生命周期管理插件。数据存本机 SQLite，无需 SQL Server、无需外部网关，断网也能用。
@@ -14,10 +14,10 @@
 在 Harness「插件」→「添加插件」中填写：
 
 ```text
-https://github.com/baihui3311/dsh-ems.git#v0.1.12
+https://github.com/baihui3311/dsh-ems.git#v0.1.15
 ```
 
-> 首次安装建议锁 tag；跟随主线可去掉 `#v0.1.12`。其他安装方式见[安装方式怎么选](#安装方式怎么选)。
+> 首次安装建议锁 tag；跟随主线可去掉 `#v0.1.15`。其他安装方式见[安装方式怎么选](#安装方式怎么选)。
 
 ### 2. 首次使用
 
@@ -98,7 +98,7 @@ https://github.com/baihui3311/dsh-ems.git#v0.1.12
    等价写法：`github:baihui3311/dsh-ems`。锁版本在末尾加 `#` 和 tag / 分支 / commit：
 
    ```
-   https://github.com/baihui3311/dsh-ems.git#v0.1.12
+   https://github.com/baihui3311/dsh-ems.git#v0.1.15
    ```
 
 2. 宿主对 git 地址不做包内容预检，整仓交给 pnpm，读的是**仓库根的 `package.json`**——本仓采用「根即插件包」布局正是为此。
