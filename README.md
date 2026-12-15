@@ -1,6 +1,6 @@
 # AI设备管理（DeepSeek Harness 插件）
 
-[![Version](https://img.shields.io/badge/version-v0.1.15-blue)](https://github.com/baihui3311/dsh-ems/tree/v0.1.15)
+[![Version](https://img.shields.io/badge/version-v0.1.16-blue)](https://github.com/baihui3311/dsh-ems/tree/v0.1.16)
 [![Node.js](https://img.shields.io/badge/node-%3E%3D22.13-339933)](https://nodejs.org/)
 
 > 面向工厂 MES 现场的设备全生命周期管理插件。数据存本机 SQLite，无需 SQL Server、无需外部网关，断网也能用。
@@ -14,10 +14,10 @@
 在 Harness「插件」→「添加插件」中填写：
 
 ```text
-https://github.com/baihui3311/dsh-ems.git#v0.1.15
+https://github.com/baihui3311/dsh-ems.git#v0.1.16
 ```
 
-> 首次安装建议锁 tag；跟随主线可去掉 `#v0.1.15`。其他安装方式见[安装方式怎么选](#安装方式怎么选)。
+> 首次安装建议锁 tag；跟随主线可去掉 `#v0.1.16`。其他安装方式见[安装方式怎么选](#安装方式怎么选)。
 
 ### 2. 首次使用
 
@@ -48,7 +48,7 @@ https://github.com/baihui3311/dsh-ems.git#v0.1.15
 | 业务处理 | 6 | 停机单、允产单、迁移单、使用汇报单、盘点记录单、报废单 |
 | 报表分析 | 16 | 点检、保养、报修、维修、停机、允产、寿命、盘点、故障次数/原因、人员任务、报废预测、使用情况、设备履历等 |
 | 概览 / 设置 | 2 | KPI 看板（保养到期、寿命预警、运行时长）、语言切换、局域网扫码访问 |
-| AI 助手 | — | 数据分析悬浮球、本地规则问答、可选本地模型 |
+| AI 助手 | — | AI 工作台（智能问答、模糊指令直达、快捷建单）、用户记忆 / 知识库 / 技能沉淀与挂载、数据分析（配置 AI 接口后可对报表/台账做智能解读） |
 
 ### 与原厂 MES 的口径差异（请先看）
 
@@ -98,7 +98,7 @@ https://github.com/baihui3311/dsh-ems.git#v0.1.15
    等价写法：`github:baihui3311/dsh-ems`。锁版本在末尾加 `#` 和 tag / 分支 / commit：
 
    ```
-   https://github.com/baihui3311/dsh-ems.git#v0.1.15
+   https://github.com/baihui3311/dsh-ems.git#v0.1.16
    ```
 
 2. 宿主对 git 地址不做包内容预检，整仓交给 pnpm，读的是**仓库根的 `package.json`**——本仓采用「根即插件包」布局正是为此。
